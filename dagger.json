@@ -1,0 +1,8 @@
+{
+  "name": "dotnet",
+  "engineVersion": "v0.20.8",
+  "sdk": {
+    "source": "python"
+  },
+  "source": ".dagger"
+}
