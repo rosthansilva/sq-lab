@@ -1,0 +1,13 @@
+{
+  "name": "payments_pipeline",
+  "engineVersion": "v0.20.8",
+  "sdk": {
+    "source": "python"
+  },
+  "dependencies": [
+    {
+      "name": "dotnet",
+      "source": "../../../modules/dotnet"
+    }
+  ]
+}

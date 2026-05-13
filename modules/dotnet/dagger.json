@@ -4,5 +4,10 @@
   "sdk": {
     "source": "python"
   },
-  "source": ".dagger"
+  "dependencies": [
+    {
+      "name": "core",
+      "source": "../../core"
+    }
+  ]
 }

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evertec CI/CD - Platform Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --evertec-orange: #F37021;
+            --evertec-blue: #003057;
+            --evertec-dark: #111827;
+            --evertec-light: #F9FAFB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--evertec-dark);
+            color: white;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 4rem;
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .orange-text { color: var(--evertec-orange); }
+        .blue-bg { background-color: var(--evertec-blue); }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--evertec-orange);
+            transform: scale(1.02);
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: var(--evertec-orange);
+            transition: width 0.3s ease;
+            z-index: 50;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .slide { display: block !important; height: auto; page-break-after: always; color: black; background: white; }
+            body { background: white; overflow: visible; }
+            .card { border: 1px solid #ddd; color: black; background: white; }
+            .orange-text { color: #F37021 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <section class="slide active blue-bg" id="slide-1">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6">Next-Gen <span class="orange-text">CI/CD</span></h1>
+            <p class="text-2xl md:text-3xl font-light opacity-80 mb-12">A Evolução da Engenharia de Plataforma na Evertec</p>
+            <div class="h-1 w-32 bg-[#F37021] mx-auto mb-12"></div>
+            <p class="text-xl font-semibold">Rosthan Silva</p>
+            <p class="text-lg opacity-60">Senior DevSecOps Architect</p>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-2">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 border-l-8 border-[#F37021] pl-6">O Desafio: <span class="orange-text">YAML Hell</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-4 orange-text">Vendor Lock-in</h3>
+                    <p class="opacity-70 text-lg">Pipelines presos a ferramentas específicas (GitLab, GitHub, Jenkins), dificultando migrações e agnoticismo.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-4 orange-text">DevEx Pobre</h3>
+                    <p class="opacity-70 text-lg">Impossibilidade de testar pipelines localmente. Ciclo de feedback lento baseado em "commit e reza".</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-4 orange-text">Toil Operacional</h3>
+                    <p class="opacity-70 text-lg">Scripts duplicados em centenas de repositórios. Atualizações de segurança lentas e manuais.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-4 orange-text">Gargalo FinOps</h3>
+                    <p class="opacity-70 text-lg">Uso ineficiente de runners e falta de aproveitamento de cache global entre squads.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-3">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h2 class="text-5xl font-bold mb-8">A Solução: <br><span class="orange-text">Pipeline as Code</span></h2>
+                <p class="text-xl mb-6 opacity-80">Migramos de scripts estáticos para uma **Engine de CI Modular** escrita em Python com **Dagger**.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3"><span class="text-[#F37021] text-2xl">✔</span> 100% Testável Localmente</li>
+                    <li class="flex items-center gap-3"><span class="text-[#F37021] text-2xl">✔</span> Cache Global entre Squads</li>
+                    <li class="flex items-center gap-3"><span class="text-[#F37021] text-2xl">✔</span> Segurança "By Design"</li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 bg-black/40 p-8 rounded-3xl border border-white/10 font-mono text-sm">
+                <p class="text-gray-500 mb-2"># Pipeline Declarativa Evertec</p>
+                <p class="text-orange-400">@function</p>
+                <p class="text-blue-300">def ci(self, source: Directory):</p>
+                <p class="pl-4 text-gray-300"># Herda compliance do .NET corporativo</p>
+                <p class="pl-4 text-green-400">return dag.dotnet().build_api(source)</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" id="slide-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-16">Arquitetura de <span class="orange-text">Monolito Modular</span></h2>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <div class="p-8 border-2 border-[#F37021] rounded-3xl flex-1">
+                    <h3 class="text-2xl font-bold mb-4">CORE</h3>
+                    <p class="text-sm opacity-60">Secrets, Caches e Infraestrutura Base</p>
+                </div>
+                <div class="p-8 border-2 border-white/20 rounded-3xl flex-1 bg-white/5">
+                    <h3 class="text-2xl font-bold mb-4">MODULES</h3>
+                    <p class="text-sm opacity-60">Inteligência .NET, Node, Python e Security</p>
+                </div>
+                <div class="p-8 border-2 border-white/20 rounded-3xl flex-1 bg-white/5">
+                    <h3 class="text-2xl font-bold mb-4">SQUADS</h3>
+                    <p class="text-sm opacity-60">Consumo Declarativo e Orquestração</p>
+                </div>
+            </div>
+            <p class="mt-12 text-xl opacity-60 italic">"Simplicidade na ponta, Robustez no centro."</p>
+        </div>
+    </section>
+
+    <section class="slide blue-bg" id="slide-5">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl md:text-7xl font-bold mb-8 italic">O Futuro é <span class="orange-text">Agnóstico</span></h2>
+            <p class="text-2xl mb-12 opacity-80">Pronto para escalar, reduzir custos e acelerar a entrega na Evertec.</p>
+            <div class="card inline-block">
+                <p class="text-xl font-bold">Obrigado! Perguntas?</p>
+                <p class="opacity-50 text-sm mt-2">rosthan.silva@evertecinc.com</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="controls no-print">
+        <button onclick="printToPDF()" class="bg-white/10 hover:bg-white/20 p-3 rounded-full transition" title="Salvar para o Drive (PDF)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button onclick="prevSlide()" class="bg-[#F37021] hover:opacity-80 p-3 rounded-full transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button onclick="nextSlide()" class="bg-[#F37021] hover:opacity-80 p-3 rounded-full transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = 5;
+
+        function update() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${current}`).classList.add('active');
+            document.getElementById('progress').style.width = `${(current / total) * 100}%`;
+        }
+
+        function nextSlide() {
+            if (current < total) { current++; update(); }
+        }
+
+        function prevSlide() {
+            if (current > 1) { current--; update(); }
+        }
+
+        function printToPDF() {
+            window.print();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Initialize progress
+        update();
+    </script>
+</body>
+</html>
